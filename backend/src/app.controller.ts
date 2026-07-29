@@ -1,12 +1,19 @@
+//Removemos a dependência do AppService (pois não precisamos de lógica complexa para um health check).
+//
+//Mudamos o decorador para @Get('health'). Agora a rota será http://localhost:3000/health.
+//
+//Retornamos um objeto JSON simples mostrando que está tudo "ok".
+
 import { Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service';
 
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) {}
-
-  @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  @Get('health')
+  checkHealth() {
+    return {
+      status: 'ok',
+      message: 'OmniDesk API is running',
+      timestamp: new Date().toISOString(),
+    };
   }
 }

@@ -1,0 +1,21 @@
+# Definicao dos servicos do ecossistema local do projeto
+services:
+  # Servico do banco de dados relacional (PostgreSQL)
+  postgres:
+    image: postgres:15-alpine
+    container_name: omnidesk_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_DB: omnidesk
+    ports:
+      # Mapeamento da porta local para a porta do container
+      - "5432:5432"
+    volumes:
+      # Persistencia de dados do PostgreSQL localmente
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  # Volume nomeado para manter os dados apos a parada dos containers
+  postgres_data:

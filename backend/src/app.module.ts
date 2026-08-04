@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
   imports: [
@@ -10,6 +11,7 @@ import { AppService } from './app.service';
       envFilePath: '../.env', // Aponta para o ficheiro .env localizado na raiz do repositorio
       isGlobal: true,         // Torna as variaveis acessiveis em qualquer modulo sem reimportar
     }),
+    PrismaModule,
   ],
   controllers: [AppController],
   providers: [AppService],

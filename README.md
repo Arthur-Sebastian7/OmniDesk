@@ -43,3 +43,11 @@ npm run start:dev
 
 O servidor estará rodando na porta 3000. Você pode testar se a API está funcionando acessando a rota de Health Check no navegador ou via cURL:
 `http://localhost:3000/health`
+
+## Scripts Úteis
+
+Durante o desenvolvimento, você pode utilizar os seguintes comandos (certifique-se de estar dentro da pasta `backend`):
+
+* **`npm run lint`**: Verifica se há erros de formatação ou quebra de regras do TypeScript.
+* **`npm run lint --fix`**: Corrige automaticamente problemas simples de formatação (Prettier e ESLint).
+* **`npx prisma migrate dev`**: Roda o assistente do Prisma para criar e aplicar novas tabelas no banco de dados sempre que o arquivo `schema.prisma` for alterado.

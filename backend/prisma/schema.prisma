@@ -14,8 +14,9 @@ model Organization {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  // Relacionamento: Uma organização pode ter vários usuários
+  // Relacionamentos
   users     User[]
+  contacts  Contact[] // Uma organização tem vários contatos
 
   @@map("organizations")
 }
@@ -29,9 +30,24 @@ model User {
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
 
-  // Relacionamento: O usuário pertence a uma organização (opcional por enquanto para não quebrar dados antigos)
   organizationId String?
   organization   Organization? @relation(fields: [organizationId], references: [id])
 
   @@map("users")
+}
+
+// Entidade de Contato (Issue #9)
+model Contact {
+  id             String       @id @default(uuid())
+  name           String
+  email          String?      // Opcional, pois pode vir só pelo WhatsApp
+  phone          String?      // Opcional, pois pode vir só pelo Instagram/Email
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  // Relacionamento: O contato pertence a uma organização
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  @@map("contacts")
 }

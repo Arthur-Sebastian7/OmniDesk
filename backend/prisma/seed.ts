@@ -1,23 +1,23 @@
 import { PrismaClient } from '@prisma/client';
+import * as bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
 
 async function main() {
   console.log('Iniciando o seed do banco de dados...');
 
-  // 1. Cria uma organização inicial para o sistema
   const organization = await prisma.organization.create({
-    data: {
-      name: 'OmniDesk HQ',
-    },
+    data: { name: 'OmniDesk HQ' },
   });
 
-  // 2. Cria o usuário administrador associado a essa organização
+  // Criptografa a senha antes de salvar no banco (o número 10 é o "sal" de segurança padrão)
+  const hashedPassword = await bcrypt.hash('admin', 10);
+
   const admin = await prisma.user.create({
     data: {
       name: 'Administrador',
       email: 'admin@omnidesk.com',
-      password: 'admin', // Nota: Hashearemos essa senha quando fizermos a Issue #5 (Autenticação)
+      password: hashedPassword,
       organizationId: organization.id,
     },
   });
